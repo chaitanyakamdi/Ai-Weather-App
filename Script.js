@@ -101,3 +101,99 @@ await getAdvice(
 };
 
 // setting the dom of current weather highlights 
+
+async function setCurrentWeatherHighlights(city){
+    const data = await getCurrentWeather(city, 'metric', api_key);
+
+    const sunRise = new Date((data.sys.sunrise + data.timezone) * 1000);
+    const sunSet = new Date((data.sys.sunrise + data.timezone) * 1000);
+
+    let sunRiseHour = sunRise.getUTCHours();
+    if(sunRiseHours > 12){
+        sunRiseHour = SunRiseHour - 12;
+    }
+
+    let sunSetHour = sunSet.getUTCHours();
+    if(sunSetHours > 12){
+        sunSetHour = SunSetHour - 12;
+    }
+
+    const sunrise_ampm = sunRise.getUTCHours() >= 12 ? "PM" : "AM";
+    const sunset_ampm = sunSet.getUTCHours() >= 12 ? "PM" : "AM";
+
+    weatherHighlights.innerHTML = `
+    <h2>Today's Highlights</h2>
+    // weather highlights
+
+    <div class="highlights">
+    <div class="windspeed">
+        <header>
+            <i class="fa-solid fa-wind"></i>
+            <p>Wind Speed</p>
+        </header>
+        <h4> ${data.wind.speed} <span>km/hr</span></h4>
+    </div>
+    <div>
+        <header>
+            <i class="fa-solid fa-droplet"></i>
+            <p>Humidity</p>
+        </header>
+        <h4> ${data.wind.humidity} <span>%</span></h4>
+    </div>
+    <div>
+    <div class="sunrise">
+        <div><img src="" alt=""></div>
+    </div>
+    <div>
+        <header>
+            <p>sunrise</p>
+        </header>
+        <h4>${sunRiseHour} : ${sunRise.getUTCMinutes().toString().padStart(2,"0")} ${sunrise_ampm}</h4>
+    </div>
+</div>
+<div>
+    <header>
+        <p>Pressure</p>
+    </header>
+    <h4>${data.main.pressure} <span>mb</span></h4>
+</div>
+<div>
+    <header>
+        <i class="fa-solid fa-smog"></i>
+        <pVisibility</p>
+    </header>
+    <h4>${data.main.visibility} <span>m</span></h4>
+</div>
+
+<div class="sunset">
+    <div>
+        <img src="" alt="">
+    </div>
+    <div>
+        <header>
+            <p>Sunset</p>
+        </header>
+        <h4>${sunSetHours} : ${sunSet.getUTCMinutes().toString().padStart(2,"0")} ${sunset_ampm}</h4>
+    </div>
+</div>
+</div>
+
+    `
+}
+
+// setting the hourly forecast 
+
+async function setHourlyForecast(city){
+    const data = await getHourlyForecast(city, 'metric', api_key);
+    hourlyForecast.innerHTML = "";
+    data.forEach((ele) =>{
+        const response = `
+        <div class="hourly-forecast-card">
+    <p>TODO</p>
+    <img src="" alt="">
+    <p>${ele.main.temp} C</p>
+</div>
+        `;
+        hourlyForecast.insertAdjacentHTML("beforeend,response");
+    })
+}
